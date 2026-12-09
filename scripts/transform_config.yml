@@ -142,6 +142,15 @@ changes:
       - find: "name: community.sap_install."
         replace: "name: suse.sap_install."
 
+  - type: replace_text
+    # Replace plugin imports with new namespace.
+    # Release 1.11.0 brought usage of module_utils which use full path during import.
+    files:
+      - "plugins/*/*.py"
+    replacements:
+      - find: "from ansible_collections.community.sap_install.plugins."
+        replace: "from ansible_collections.suse.sap_install.plugins."
+
 
   - type: replace_text
     # Replace specific text strings in galaxy.yml.
