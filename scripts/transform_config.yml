@@ -1,0 +1,193 @@
+---
+# Configuration file for changes before build.
+
+# Types of available options for transformation:
+# - remove_paths - Removes the specified files or directories.
+# - remove_lines - Removes lines matching the patterns from the files matching specified glob patterns.
+# - replace_text - Replaces text in files matching specified glob patterns.
+# - update_yaml_key - Updates a specific key's value in the specified YAML files matching specified glob patterns.
+# - append_yaml_list - Appends a new item to a list in the specified YAML files matching specified glob patterns.
+# - set_yaml_value - Sets or replaces a specific key's value in the specified YAML files matching specified glob patterns.
+# - remove_yaml_list_items - Removes specific items from a list in the specified YAML files matching specified glob patterns.
+
+# NOTE: Put the comment of a change directly under its 'type:' line, never above the '- type:' line.
+#       A comment above '- type:' is attached to the last value of the previous change. When that
+#       value is written into a YAML file ('value' or 'new_item'), the comment is copied there too.
+
+changes:
+  - type: remove_paths
+    paths:
+      # Upstream workflows must not be pushed: GITHUB_TOKEN is refused for '.github/workflows'.
+      - ".github/workflows"
+      - ".github/ISSUE_TEMPLATE"
+      - "workflows/check_outdate_deps"
+
+
+  - type: remove_lines
+    # Remove specific lines from README.md and all role README.md files.
+    files:
+      - "README.md"
+      - "roles/*/README.md"
+    patterns:
+      - "\\[Ansible Lint"  # Linter is not needed in downstream.
+
+  - type: replace_text
+    # Replace specific text strings in the collection README.md and the role README.md files.
+    files:
+      - "README.md"
+      - "roles/*/README.md"
+    replacements:
+      - find: "community.sap_install Ansible Collection"
+        replace: "suse.sap_install Ansible Collection"
+      - find: "github.com/sap-linuxlab/community"
+        replace: "github.com/SUSE/community"
+      - find: "github.com/sap-linuxlab/ansible"
+        replace: "github.com/SUSE/ansible"
+      - find: "name: community\\.sap_install\\."
+        replace: "name: suse.sap_install."
+      - find: "name: community\\.sap_install"
+        replace: "name: suse.sap_install"
+
+  - type: replace_text
+    files:
+      - "README.md"
+    replacements:
+      # Downstream is not published on Galaxy, it is delivered as the package 'ansible-sap-install'.
+      - find: "Install this collection with Ansible Galaxy command:"
+        replace: "Install this collection from the SUSE package:"
+      - find: "^ansible-galaxy collection install community.sap_install$"
+        replace: "zypper install ansible-sap-install"
+      - find: "^ansible-galaxy collection install community.sap_install --upgrade$"
+        replace: "zypper update ansible-sap-install"
+      - find: "^ansible-galaxy collection install community.sap_install:==1.4.0$"
+        replace: "zypper install --oldpackage ansible-sap-install=1.9.0"
+      - find: "^Example of downgrading collection to version 1.4.0:$"
+        replace: "Example of downgrading collection to version 1.9.0:"
+
+
+  - type: remove_yaml_list_items
+    # Remove fedora.linux_system_roles collection from ansible_requirements.yml.
+    files:
+      - "requirements.yml"
+    list_key: "collections"
+    items_to_remove:
+      - name: "fedora.linux_system_roles"
+
+  - type: remove_lines
+    # Remove redhat.rhel_system_roles from comment lines, but retain in choices.
+    # It is renamed in choices in next step.
+    files:
+      - "roles/*/README.md"
+      - "roles/*/defaults/main.yml"
+      - "roles/*/meta/argument_specs.yml"
+    patterns:
+      - "use 'redhat.rhel_system_roles'"
+
+
+  - type: replace_text
+    # Update linux_system_roles names
+    files:
+      - "roles/*/README.md"
+      - "roles/*/defaults/main.yml"
+      - "roles/*/meta/argument_specs.yml"
+    replacements:
+      # Replace redhat.rhel_system_roles in choices with suse.linux_system_roles
+      - find: "redhat.rhel_system_roles"
+        replace: "suse.linux_system_roles"
+      - find: " - for the RHEL System Roles for SAP, or for Red Hat Automation Hub.<br>"
+        replace: "<br>"
+
+      # Replace fedora.linux_system_roles with suse.linux_system_roles where applicable.
+      - find: "- _Default:_ `'fedora.linux_system_roles'`"
+        replace: "- _Default:_ `'suse.linux_system_roles'`"
+      - find: "- _Default:_ `fedora.linux_system_roles`"
+        replace: "- _Default:_ `suse.linux_system_roles`"
+      - find: ": 'fedora.linux_system_roles'"
+        replace: ": 'suse.linux_system_roles'"
+      - find: "Ansible Collection `fedora.linux_system_roles`"
+        replace: "Ansible Collection `suse.linux_system_roles`"
+      - find: "default: fedora.linux_system_roles"
+        replace: "default: suse.linux_system_roles"
+
+      # RHEL roles are already replaced, but examples are still using fedora.
+      # We need to replace them without touching fedora roles in comments.
+      - find: "^- `fedora.linux_system_roles`$"
+        replace: "- `suse.linux_system_roles`"
+      - find: "^- `fedora.linux_system_roles`, commonly referenced as `LSR`."
+        replace: "- `suse.linux_system_roles`, commonly referenced as `LSR`."
+
+      # Replace collection names
+      - find: "default: 'community.sap_install'"
+        replace: "default: 'suse.sap_install'"
+      - find: "_sap_install_collection: 'community.sap_install'"
+        replace: "_sap_install_collection: 'suse.sap_install'"
+
+
+  - type: replace_text
+    # Replace plugin name across all the roles.
+    files:
+      - "roles/*/tasks/*.yml"
+      - "roles/*/tasks/*/*.yml"
+      - "roles/*/tasks/*/*/*.yml"
+    replacements:
+      - find: "community.sap_install.valid"
+        replace: "suse.sap_install.valid"
+
+  - type: replace_text
+    # Replace playbook role names.
+    files:
+      - "playbooks/*.yml"
+      - "playbooks/README.md"
+    replacements:
+      - find: "name: community.sap_install."
+        replace: "name: suse.sap_install."
+
+
+  - type: replace_text
+    # Replace specific text strings in galaxy.yml.
+    files:
+      - "galaxy.yml"
+    replacements:
+      # NOTE: The patterns start at the beginning of the line, so they never match the comments above the keys.
+      # NOTE: A rule that matches is reported as replaced even when the new text equals the old one.
+      - find: "^namespace: community$"
+        replace: "namespace: suse"
+      - find: "^repository:.*"
+        replace: "repository: https://github.com/SUSE/community.sap_install"
+      - find: "^documentation:.*"
+        replace: "documentation: https://github.com/SUSE/community.sap_install/blob/main/README.md"
+      - find: "^issues:.*"
+        replace: "issues: https://github.com/SUSE/community.sap_install/issues"
+
+  - type: update_yaml_key
+    # Update the 'authors' key in galaxy.yml to 'SUSE'.
+    # Since dictionary key update is used, the output will always show that changes occurred.
+    files:
+      - "galaxy.yml"
+    key: "authors"
+    value:
+      - SUSE
+
+  - type: update_yaml_key
+    # NOTE: Empty lines after update_yaml_key will add them to dictionary!
+    # Update the 'build_ignore' key in galaxy.yml to ignore specific files and directories during the build process.
+    # Playbooks contain direct role calls, not collections.
+    # Remove scripts and tests that are not required.
+    files:
+      - "galaxy.yml"
+    key: "build_ignore"
+    value:
+      - "tests"
+      - "roles/*/tests"
+      - ".git*"
+      - "*/.git*"
+      - "*/*/.git*"
+      - ".ansible-lint"
+      - "*/*/.ansible-lint"
+      - ".yamllint*"
+      - "*/*/.yamllint*"
+      - ".pylintrc"
+      - ".pre-commit-config.yaml"
+      - "workflows"
+      - "changelogs/.plugin-cache.yaml"
+      - "requirements-*.txt"
