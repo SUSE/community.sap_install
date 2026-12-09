@@ -1,7 +1,6 @@
 <!-- BEGIN Title -->
 # sap_hana_install Ansible Role
 <!-- END Title -->
-![Ansible Lint for sap_hana_install](https://github.com/sap-linuxlab/community.sap_install/actions/workflows/ansible-lint-sap_hana_install.yml/badge.svg)
 
 ## Description
 <!-- BEGIN Description -->
@@ -10,7 +9,7 @@ The Ansible role `sap_hana_install` installs SAP HANA using the SAP HANA databas
 
 <!-- BEGIN Dependencies -->
 ## Dependencies
-- `fedora.linux_system_roles`
+- `suse.linux_system_roles`
     - Roles:
         - `selinux`
 
@@ -21,7 +20,7 @@ Install required collections by `ansible-galaxy collection install -vv -r meta/c
 <!-- BEGIN Prerequisites -->
 Managed nodes:
 
-- Directory with SAP Installation media is present and `sap_install_media_detect_source_directory` updated. Download can be completed using [community.sap_launchpad](https://github.com/sap-linuxlab/community.sap_launchpad).
+- Directory with SAP Installation media is present and `sap_install_media_detect_source_directory` updated. Download can be completed using [community.sap_launchpad](https://github.com/SUSE/community.sap_launchpad).
 - Ensure that servers are configured for SAP HANA. See [Recommended](#recommended) section.
 - Ensure that volumes and filesystems are configured correctly. See [Recommended](#recommended) section.
   - SAP HANA Scale-Out requires shared filesystems:
@@ -177,9 +176,9 @@ This Ansible Role can be executed in following scenarios:
 ### Recommended
 It is recommended to execute this role together with other roles in this collection, in the following order:</br>
 
-1. [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure)
-2. [sap_hana_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hana_preconfigure)
-3. [sap_install_media_detect](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_install_media_detect)
+1. [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure)
+2. [sap_hana_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hana_preconfigure)
+3. [sap_install_media_detect](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_install_media_detect)
 4. *`sap_hana_install`*
 <!-- END Execution Recommended -->
 
@@ -342,7 +341,7 @@ Additionally, if `sap_hana_install_enable_fapolicyd` is set to `true`, also enab
   tasks:
     - name: Execute Ansible Role sap_hana_install
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hana_install
+        name: suse.sap_install.sap_hana_install
       vars:
         sap_hana_install_software_directory: /software/hana
         sap_hana_install_master_password: 'My SAP HANA Master Password'
@@ -361,7 +360,7 @@ Installs SAP HANA on `host0` and other hosts listed in `sap_hana_install_addhost
   tasks:
     - name: Execute Ansible Role sap_hana_install
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hana_install
+        name: suse.sap_install.sap_hana_install
       vars:
         sap_hana_install_software_directory: /software/hana
         sap_hana_install_master_password: 'My SAP HANA Master Password'
@@ -382,7 +381,7 @@ Installs SAP HANA on `host1` and `host2`, while running on host `host0` where ex
   tasks:
     - name: Execute Ansible Role sap_hana_install
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hana_install
+        name: suse.sap_install.sap_hana_install
       vars:
         sap_hana_install_software_directory: /software/hana
         sap_hana_install_new_system: false
@@ -460,7 +459,7 @@ ansible-playbook sap-hana-install.yml --tags=sap_hana_install_check_hana_exists
 > This role will check if directory defined in `sap_hana_insall_lss_inst_path` is present for SPS08 or higher and if it is mounted as shared file system.
 
 - ### Additional examples
-  For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) playbooks.
+  For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) playbooks.
 <!-- END Further Information -->
 
 ## License

@@ -1,7 +1,6 @@
 <!-- BEGIN Title -->
 # sap_ha_pacemaker_cluster Ansible Role
 <!-- END Title -->
-![Ansible Lint for sap_ha_pacemaker_cluster](https://github.com/sap-linuxlab/community.sap_install/actions/workflows/ansible-lint-sap_ha_pacemaker_cluster.yml/badge.svg)
 
 ## Description
 <!-- BEGIN Description -->
@@ -10,7 +9,7 @@ The Ansible Role `sap_ha_pacemaker_cluster` is used to install and configure Lin
 
 <!-- BEGIN Dependencies -->
 ## Dependencies
-- `fedora.linux_system_roles`, commonly referenced as `LSR`.
+- `suse.linux_system_roles`, commonly referenced as `LSR`.
     - Roles:
         - `ha_cluster`
 
@@ -21,7 +20,7 @@ Install required collections by `ansible-galaxy collection install -vv -r meta/c
 ## Prerequisites
 Infrastructure:
 
-- It is required to create them manually or using [sap_vm_provision](https://github.com/sap-linuxlab/community.sap_infrastructure/tree/main/roles/sap_vm_provision) role,<br>
+- It is required to create them manually or using [sap_vm_provision](https://github.com/SUSE/community.sap_infrastructure/tree/main/roles/sap_vm_provision) role,<br>
   because this role does not create any Cloud platform resources that are required by Resource Agents.
 
 Managed nodes:
@@ -105,18 +104,18 @@ and use it as template for defining your custom configuration with the variable 
 It is recommended to execute this role together with other roles in this collection, in the following order:
 
 #### SAP HANA cluster
-1. [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure)
-2. [sap_hana_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hana_preconfigure)
-3. [sap_install_media_detect](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_install_media_detect)
-4. [sap_hana_install](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hana_install)
-5. [sap_ha_install_hana_hsr](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_install_hana_hsr)
+1. [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure)
+2. [sap_hana_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hana_preconfigure)
+3. [sap_install_media_detect](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_install_media_detect)
+4. [sap_hana_install](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hana_install)
+5. [sap_ha_install_hana_hsr](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_install_hana_hsr)
 6. *`sap_ha_pacemaker_cluster`*
 
 #### SAP Netweaver cluster
-1. [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure)
-2. [sap_netweaver_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_netweaver_preconfigure) 
-3. [sap_install_media_detect](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_install_media_detect)
-4. [sap_swpm](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_swpm)
+1. [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure)
+2. [sap_netweaver_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_netweaver_preconfigure) 
+3. [sap_install_media_detect](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_install_media_detect)
+4. [sap_swpm](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_swpm)
 5. *`sap_ha_pacemaker_cluster`*
 <!-- END Execution Recommended -->
 
@@ -125,7 +124,7 @@ It is recommended to execute this role together with other roles in this collect
 1. Assert that required inputs were provided.
 2. Detect target infrastructure platform and prepare recommended inputs unless they were provided.
 3. Prepare variables with all cluster parameters and resources.
-4. Execute role `ha_cluster` from Ansible Collection `fedora.linux_system_roles` with prepared inputs.
+4. Execute role `ha_cluster` from Ansible Collection `suse.linux_system_roles` with prepared inputs.
 5. Execute SAP product specific post tasks and verify cluster is running.
 <!-- END Execution Flow -->
 
@@ -139,7 +138,7 @@ It is recommended to execute this role together with other roles in this collect
   tasks:
     - name: Execute Ansible Role sap_ha_pacemaker_cluster
       ansible.builtin.include_role:
-        name: community.sap_install.sap_ha_pacemaker_cluster
+        name: suse.sap_install.sap_ha_pacemaker_cluster
       vars:
         sap_ha_pacemaker_cluster_cluster_name: clusterhdb
         sap_ha_pacemaker_cluster_hacluster_user_password: 'clusterpass'
@@ -171,7 +170,7 @@ It is recommended to execute this role together with other roles in this collect
 
 <!-- BEGIN Further Information -->
 ## Further Information
-For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) playbooks.
+For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) playbooks.
 
 Cluster can be further customized with inputs available from underlying role [ha_cluster](https://github.com/linux-system-roles/ha_cluster/blob/main/README.md),<br>
 which will take precedence over `sap_ha_pacemaker_cluster` inputs.
@@ -1181,11 +1180,10 @@ Default address of the NFS server, if not defined individually by filesystem.<br
 
 ### sap_ha_pacemaker_cluster_system_roles_collection
 - _Type:_ `string`
-- _Default:_ `fedora.linux_system_roles`
+- _Default:_ `suse.linux_system_roles`
 
 Reference to the Ansible Collection used for the Linux System Roles.<br>
 For community/upstream, use 'fedora.linux_system_roles'.<br>
-For RHEL System Roles for SAP, or Red Hat Automation Hub, use 'redhat.rhel_system_roles'.<br>
 
 ### sap_ha_pacemaker_cluster_vip_client_interface
 - _Type:_ `string`

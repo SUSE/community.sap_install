@@ -41,7 +41,7 @@ The example playbook will update `/etc/hosts`:
   tasks:
     - name: Execute Ansible Role sap_maintain_etc_hosts
       ansible.builtin.include_role:
-        name: community.sap_install.sap_maintain_etc_hosts
+        name: suse.sap_install.sap_maintain_etc_hosts
       vars:
         sap_maintain_etc_hosts_list:
         - node_ip: 10.10.10.10
@@ -59,7 +59,7 @@ The example playbook will update `/etc/hosts`:
           state: present
 ```
 
-Example playbook when executed together with [sap_ha_pacemaker_cluster](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) role which uses either `sap_ha_pacemaker_cluster_cluster_nodes` or `sap_hana_cluster_nodes`.
+Example playbook when executed together with [sap_ha_pacemaker_cluster](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) role which uses either `sap_ha_pacemaker_cluster_cluster_nodes` or `sap_hana_cluster_nodes`.
 ```yaml
 - name: Ansible Play for add entry in /etc/hosts
   hosts: all
@@ -67,7 +67,7 @@ Example playbook when executed together with [sap_ha_pacemaker_cluster](https://
   tasks:
     - name: Execute Ansible Role sap_maintain_etc_hosts
       ansible.builtin.include_role:
-        name: community.sap_install.sap_maintain_etc_hosts
+        name: suse.sap_install.sap_maintain_etc_hosts
       vars:
         sap_maintain_etc_hosts_list: "{{ sap_ha_pacemaker_cluster_cluster_nodes }}"
 ```
@@ -78,7 +78,7 @@ Example playbook when executed together with [sap_ha_pacemaker_cluster](https://
 
 <!-- BEGIN Further Information -->
 ## Further Information
-For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) playbooks.
+For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) playbooks.
 <!-- END Further Information -->
 
 ## License
@@ -98,7 +98,7 @@ Apache 2.0
 
 This role requires the dictionary `sap_maintain_etc_hosts_list` which contains the parameters for the `/etc/hosts` file.
 
-The default value is the definition of the cluster nodes like in the role [sap_ha_pacemaker_cluster](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster).</br>
+The default value is the definition of the cluster nodes like in the role [sap_ha_pacemaker_cluster](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster).</br>
 If the value `sap_hana_cluster_nodes` or `sap_ha_pacemaker_cluster_cluster_nodes` is not defined, then the role expects valid `sap_maintain_etc_hosts_list`.
 
 **NOTE: If you want to use this role to remove entries from /etc/hosts it is a good practice to do this before adding entries.**<br>
@@ -165,14 +165,14 @@ Following dictionary keys can be defined:
 - **hana_site**<br>
     - _Type:_ `string`
 
-    Used by [sap_ha_pacemaker_cluster](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) role and it is appended to `node_comment`<br>
+    Used by [sap_ha_pacemaker_cluster](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) role and it is appended to `node_comment`<br>
     _Optional_ for `state: present`.<br>
     Not used in `state: absent`.
 
 - **node_role**<br>
     - _Type:_ `string`
 
-    Not used, but mentioned for compatibility reasons with [sap_ha_pacemaker_cluster](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) role.<br>
+    Not used, but mentioned for compatibility reasons with [sap_ha_pacemaker_cluster](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) role.<br>
 
 - **state**<br>
     - _Type:_ `string`
