@@ -4,7 +4,7 @@
 
 ## Description
 <!-- BEGIN Description -->
-The Ansible role `sap_netweaver_preconfigure` installs additional required packages and performs additional OS configuration steps according to applicable SAP notes for installing and running SAP ABAP Application Platform (formerly known as SAP NetWeaver) after the role [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure) has been executed.
+The Ansible role `sap_netweaver_preconfigure` installs additional required packages and performs additional OS configuration steps according to applicable SAP notes for installing and running SAP ABAP Application Platform (formerly known as SAP NetWeaver) after the role [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure) has been executed.
 <!-- END Description -->
 
 <!-- BEGIN Dependencies -->
@@ -14,21 +14,21 @@ The Ansible role `sap_netweaver_preconfigure` installs additional required packa
 ## Prerequisites
 Managed nodes:
 
-- Ensure that general operating system configuration for SAP is performed by [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure). See [Recommended](#recommended) section.
+- Ensure that general operating system configuration for SAP is performed by [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure). See [Recommended](#recommended) section.
 <!-- END Prerequisites -->
 
 ## Execution
 <!-- BEGIN Execution -->
 **:warning: Do not execute this Ansible Role against existing SAP systems unless you know what you are doing and you prepare inputs to avoid unintended changes caused by default inputs.**
 
-**NOTE: It is recommended to execute `timesync` role from Ansible Collection `fedora.linux_system_roles` before or after executing this role.**
+**NOTE: It is recommended to execute `timesync` role from Ansible Collection `suse.linux_system_roles` before or after executing this role.**
 <!-- END Execution -->
 
 <!-- BEGIN Execution Recommended -->
 ### Recommended
 It is recommended to execute this role together with other roles in this collection, in the following order:
 
-1. [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure)
+1. [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure)
 2. *`sap_netweaver_preconfigure`*
 <!-- END Execution Recommended -->
 
@@ -45,7 +45,7 @@ It is recommended to execute this role together with other roles in this collect
 
 ### Example
 <!-- BEGIN Execution Example -->
-Example of execution together with prerequisite role [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure)
+Example of execution together with prerequisite role [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure)
 ```yaml
 ---
 - name: Ansible Play for SAP Netweaver preconfigure
@@ -54,11 +54,11 @@ Example of execution together with prerequisite role [sap_general_preconfigure](
   tasks:
     - name: Execute Ansible Role sap_general_preconfigure
       ansible.builtin.include_role:
-        name: community.sap_install.sap_general_preconfigure
+        name: suse.sap_install.sap_general_preconfigure
 
     - name: Execute Ansible Role sap_netweaver_preconfigure
       ansible.builtin.include_role:
-        name: community.sap_install.sap_netweaver_preconfigure
+        name: suse.sap_install.sap_netweaver_preconfigure
 ```
 <!-- END Execution Example -->
 
@@ -67,7 +67,7 @@ Example of execution together with prerequisite role [sap_general_preconfigure](
 
 <!-- BEGIN Further Information -->
 ## Further Information
-For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) playbooks.
+For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) playbooks.
 <!-- END Further Information -->
 
 ## License
