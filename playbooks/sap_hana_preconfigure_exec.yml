@@ -44,8 +44,8 @@
 
     - name: Perform the general SAP configuration
       ansible.builtin.include_role:
-        name: community.sap_install.sap_general_preconfigure
+        name: suse.sap_install.sap_general_preconfigure
 
     - name: Perform the SAP HANA specific configuration
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hana_preconfigure
+        name: suse.sap_install.sap_hana_preconfigure

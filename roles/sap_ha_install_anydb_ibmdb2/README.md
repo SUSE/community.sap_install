@@ -21,7 +21,7 @@ The Ansible Role for instantiation of IBM Db2 'Integrated Linux Pacemaker' HADR 
 
 Managed nodes:
 
-- Directory with installation media is present and `sap_ha_install_anydb_ibmdb2_software_directory` updated. Download can be completed using [community.sap_launchpad](https://github.com/sap-linuxlab/community.sap_launchpad) Ansible Collection.
+- Directory with installation media is present and `sap_ha_install_anydb_ibmdb2_software_directory` updated. Download can be completed using [community.sap_launchpad](https://github.com/SUSE/community.sap_launchpad) Ansible Collection.
 
 Software compatibility:
 
@@ -61,7 +61,7 @@ Software compatibility:
   tasks:
     - name: Execute Ansible Role sap_ha_install_anydb_ibmdb2
       ansible.builtin.include_role:
-        name: community.sap_install.sap_ha_install_anydb_ibmdb2
+        name: suse.sap_install.sap_ha_install_anydb_ibmdb2
       vars:
         sap_ha_install_anydb_ibmdb2_sid: SD1 # Sandbox Database for D01 SAP System
         sap_ha_install_anydb_ibmdb2_hostname_primary: db2-p
