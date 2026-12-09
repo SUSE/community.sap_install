@@ -1,7 +1,6 @@
 <!-- BEGIN Title -->
 # sap_install_media_detect Ansible Role
 <!-- END Title -->
-![Ansible Lint for sap_install_media_detect](https://github.com/sap-linuxlab/community.sap_install/actions/workflows/ansible-lint-sap_install_media_detect.yml/badge.svg)
 
 ## Description
 <!-- BEGIN Description -->
@@ -28,7 +27,7 @@ Detection of supported installation media is available for SAP HANA and wide ran
 ## Prerequisites
 Managed nodes:
 
-- Directory with SAP Installation media is present and `sap_install_media_detect_source_directory` updated. Download can be completed using [community.sap_launchpad](https://github.com/sap-linuxlab/community.sap_launchpad) Ansible Collection.
+- Directory with SAP Installation media is present and `sap_install_media_detect_source_directory` updated. Download can be completed using [community.sap_launchpad](https://github.com/SUSE/community.sap_launchpad) Ansible Collection.
 <!-- END Prerequisites -->
 
 ## Execution
@@ -39,19 +38,19 @@ Managed nodes:
 ### Recommended
 It is recommended to execute this role together with other roles in this collection, in the following order:</br>
 #### SAP HANA
-1. [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure)
-2. [sap_hana_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hana_preconfigure)
+1. [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure)
+2. [sap_hana_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hana_preconfigure)
 3. *`sap_install_media_detect`*
-4. [sap_hana_install](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hana_install)
-5. [sap_ha_install_hana_hsr](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_install_hana_hsr) - High Availability specific
-6. [sap_ha_pacemaker_cluster](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) - High Availability specific
+4. [sap_hana_install](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hana_install)
+5. [sap_ha_install_hana_hsr](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_install_hana_hsr) - High Availability specific
+6. [sap_ha_pacemaker_cluster](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) - High Availability specific
 
 #### SAP Netweaver
-1. [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure)
-2. [sap_netweaver_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_netweaver_preconfigure) 
+1. [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure)
+2. [sap_netweaver_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_netweaver_preconfigure) 
 3. *`sap_install_media_detect`*
-4. [sap_swpm](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_swpm)
-5. [sap_ha_pacemaker_cluster](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) - High Availability specific
+4. [sap_swpm](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_swpm)
+5. [sap_ha_pacemaker_cluster](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) - High Availability specific
 <!-- END Execution Recommended -->
 
 ### Execution Flow
@@ -95,7 +94,7 @@ Example playbook to extract SAP Installation media for SAP ASCS Netweaver.
 
     - name: Execute Ansible Role sap_install_media_detect
       ansible.builtin.include_role:
-        name: community.sap_install.sap_install_media_detect
+        name: suse.sap_install.sap_install_media_detect
       vars:
         sap_install_media_detect_swpm: true
         sap_install_media_detect_hostagent: true
@@ -133,7 +132,7 @@ The directories with pattern `*_extracted` will remain in place.
 
 <!-- BEGIN Further Information -->
 ## Further Information
-For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) playbooks.
+For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) playbooks.
 <!-- END Further Information -->
 
 ## License

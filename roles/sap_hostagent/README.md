@@ -33,7 +33,7 @@ Managed nodes:
 ### Recommended
 It is recommended to execute this role together with other roles in this collection, in the following order:</br>
 
-1. [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure)
+1. [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure)
 2. *`sap_hostagent`*
 <!-- END Execution Recommended -->
 
@@ -56,7 +56,7 @@ It is recommended to execute this role together with other roles in this collect
   tasks:
     - name: Execute Ansible Role sap_hostagent
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hostagent
+        name: suse.sap_install.sap_hostagent
       vars:
         sap_hostagent_installation_type: "sar"
         sap_hostagent_sar_local_path: "/software/SAPHOSTAGENT"
@@ -74,7 +74,7 @@ It is recommended to execute this role together with other roles in this collect
   tasks:
     - name: Execute Ansible Role sap_hostagent
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hostagent
+        name: suse.sap_install.sap_hostagent
       vars:
         sap_hostagent_installation_type: "sar"
         sap_hostagent_sar_remote_path: "/software/SAPHOSTAGENT"
@@ -92,7 +92,7 @@ It is recommended to execute this role together with other roles in this collect
   tasks:
     - name: Execute Ansible Role sap_hostagent
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hostagent
+        name: suse.sap_install.sap_hostagent
       vars:
         sap_hostagent_installation_type: "bundle"
         sap_hostagent_bundle_path: "/usr/local/src/HANA-BUNDLE/51053381"
@@ -107,7 +107,7 @@ It is recommended to execute this role together with other roles in this collect
   tasks:
     - name: Execute Ansible Role sap_hostagent
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hostagent
+        name: suse.sap_install.sap_hostagent
       vars:
         sap_hostagent_installation_type: "rpm"
         sap_hostagent_rpm_local_path: "/mylocaldir/SAPHOSTAGENT"
