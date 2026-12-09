@@ -15,7 +15,7 @@ The Ansible role `sap_anydb_install_oracle` is used to install Oracle Database 1
 Managed Nodes:
 
 - Directory with installation media is present and `sap_anydb_install_oracle_extract_path` updated.</br>
-  Download can be completed using [community.sap_launchpad](https://github.com/sap-linuxlab/community.sap_launchpad) Ansible Collection.
+  Download can be completed using [community.sap_launchpad](https://github.com/SUSE/community.sap_launchpad) Ansible Collection.
 <!-- END Prerequisites -->
 
 ## Execution
@@ -43,7 +43,7 @@ Managed Nodes:
   tasks:
     - name: Execute Ansible Role sap_anydb_install_oracle
       ansible.builtin.include_role:
-        name: community.sap_install.sap_anydb_install_oracle
+        name: suse.sap_install.sap_anydb_install_oracle
       vars:
         sap_anydb_install_oracle_method: minimal
         sap_anydb_install_oracle_sid: "OR1"

@@ -1,6 +1,5 @@
-# community.sap_install Ansible Collection
+# suse.sap_install Ansible Collection
 
-![Ansible Lint](https://github.com/sap-linuxlab/community.sap_install/actions/workflows/ansible-lint.yml/badge.svg?branch=main)
 
 ## Description
 
@@ -34,16 +33,16 @@ Included roles cover range of tasks:
 ## Installation Instructions
 
 ### Installation
-Install this collection with Ansible Galaxy command:
+Install this collection from the SUSE package:
 ```console
-ansible-galaxy collection install community.sap_install
+zypper install ansible-sap-install
 ```
 
 Optionally you can include collection in requirements.yml file and include it together with other collections using: `ansible-galaxy collection install -r requirements.yml`
 Requirements file need to be maintained in following format:
 ```yaml
 collections:
-  - name: community.sap_install
+  - name: suse.sap_install
 ```
 
 ### Upgrade
@@ -51,13 +50,13 @@ Installed Ansible Collection will not be upgraded automatically when Ansible pac
 
 To upgrade the collection to the latest available version, run the following command:
 ```console
-ansible-galaxy collection install community.sap_install --upgrade
+zypper update ansible-sap-install
 ```
 
 You can also install a specific version of the collection, when you encounter issues with latest version. Please report these issues in affected Role repository if that happens.
-Example of downgrading collection to version 1.4.0:
+Example of downgrading collection to version 1.9.0:
 ```
-ansible-galaxy collection install community.sap_install:==1.4.0
+zypper install --oldpackage ansible-sap-install=1.9.0
 ```
 
 See [Installing collections](https://docs.ansible.com/ansible/latest/collections_guide/collections_installing.html) for more details on installation methods.
@@ -73,25 +72,25 @@ See [Installing collections](https://docs.ansible.com/ansible/latest/collections
 - Installation of SAP S4HANA or other SAP products
 - Configuration of Pacemaker cluster for SAP HANA and SAP Netweaver
 
-More deployment scenarios are available in [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) repository.
+More deployment scenarios are available in [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) repository.
 
 ### Ansible Roles
-All included roles can be executed independently or as part of [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) playbooks.
+All included roles can be executed independently or as part of [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) playbooks.
 
 | Name | Summary |
 | --- | --- |
-| [sap_anydb_install_oracle](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_anydb_install_oracle) | Install Oracle DB 19.x for SAP |
-| [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure) | Configure general OS settings for SAP software |
-| [sap_ha_install_hana_hsr](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_install_hana_hsr) | Configure and enable SAP HANA System Replication |
-| [sap_ha_pacemaker_cluster](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) | Configure Pacemaker cluster for SAP HANA and SAP Netweaver |
-| [sap_hana_install](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hana_install) | Install SAP HANA via HDBLCM |
-| [sap_hana_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hana_preconfigure) | Configure OS settings for SAP HANA database server |
-| [sap_hostagent](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hostagent) | Install SAP Host Agent |
-| [sap_install_media_detect](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_install_media_detect) | Detect and extract SAP Software installation media |
-| [sap_maintain_etc_hosts](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_maintain_etc_hosts) | Maintain the /etc/hosts file of an SAP software host |
-| [sap_netweaver_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_netweaver_preconfigure) | Configure OS settings for SAP NetWeaver application server |
-| [sap_storage_setup](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_storage_setup) | Configure storage for SAP system (Folder structure, LVM, XFS, NFS) |
-| [sap_swpm](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_swpm) | Install SAP Software via SWPM |
+| [sap_anydb_install_oracle](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_anydb_install_oracle) | Install Oracle DB 19.x for SAP |
+| [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure) | Configure general OS settings for SAP software |
+| [sap_ha_install_hana_hsr](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_install_hana_hsr) | Configure and enable SAP HANA System Replication |
+| [sap_ha_pacemaker_cluster](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_ha_pacemaker_cluster) | Configure Pacemaker cluster for SAP HANA and SAP Netweaver |
+| [sap_hana_install](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hana_install) | Install SAP HANA via HDBLCM |
+| [sap_hana_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hana_preconfigure) | Configure OS settings for SAP HANA database server |
+| [sap_hostagent](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hostagent) | Install SAP Host Agent |
+| [sap_install_media_detect](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_install_media_detect) | Detect and extract SAP Software installation media |
+| [sap_maintain_etc_hosts](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_maintain_etc_hosts) | Maintain the /etc/hosts file of an SAP software host |
+| [sap_netweaver_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_netweaver_preconfigure) | Configure OS settings for SAP NetWeaver application server |
+| [sap_storage_setup](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_storage_setup) | Configure storage for SAP system (Folder structure, LVM, XFS, NFS) |
+| [sap_swpm](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_swpm) | Install SAP Software via SWPM |
 
 
 ## Testing
@@ -104,7 +103,7 @@ Operating systems:
 
 Deployment scenarios:
 
-- All scenarios included in [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) repository
+- All scenarios included in [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) repository
 
 SAP Products:
 
@@ -128,11 +127,11 @@ We welcome contributions to this collection. For a list of all contributors and 
 
 
 ## Support
-You can report any issues using [Issues](https://github.com/sap-linuxlab/community.sap_install/issues) section.
+You can report any issues using [Issues](https://github.com/SUSE/community.sap_install/issues) section.
 
 
 ## Release Notes and Roadmap
-You can find the release notes of this collection in [Changelog file](https://github.com/sap-linuxlab/community.sap_install/blob/main/CHANGELOG.rst)
+You can find the release notes of this collection in [Changelog file](https://github.com/SUSE/community.sap_install/blob/main/CHANGELOG.rst)
 
 
 ## Further Information
@@ -141,8 +140,8 @@ You can find the release notes of this collection in [Changelog file](https://gi
 Please follow [Ansible Precedence guidelines](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_variables.html#variable-precedence-where-should-i-put-a-variable) on how to pass variables when using this collection.
 
 ### Getting Started
-More information on how to execute Ansible playbooks is in [Getting started guide](https://github.com/sap-linuxlab/community.sap_install/blob/main/docs/getting_started/README.md).
+More information on how to execute Ansible playbooks is in [Getting started guide](https://github.com/SUSE/community.sap_install/blob/main/docs/getting_started/README.md).
 
 
 ## License
-[Apache 2.0](https://github.com/sap-linuxlab/community.sap_install/blob/main/LICENSE) 
+[Apache 2.0](https://github.com/SUSE/community.sap_install/blob/main/LICENSE) 

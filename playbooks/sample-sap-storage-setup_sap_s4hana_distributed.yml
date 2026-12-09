@@ -151,7 +151,7 @@
 
     - name: Execute Ansible Role sap_storage_setup
       ansible.builtin.include_role:
-        name: community.sap_install.sap_storage_setup
+        name: suse.sap_install.sap_storage_setup
       vars:
         sap_storage_setup_sid: "{{ aws_host_specifications_dictionary[ansible_facts['hostname']].sap_storage_setup_sid | default('') }}"
         sap_storage_setup_host_type: "{{ aws_host_specifications_dictionary[ansible_facts['hostname']].sap_storage_setup_host_type | list }}"

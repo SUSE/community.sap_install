@@ -1,7 +1,6 @@
 <!-- BEGIN Title -->
 # sap_storage_setup Ansible Role
 <!-- END Title -->
-![Ansible Lint for sap_storage_setup](https://github.com/sap-linuxlab/community.sap_install/actions/workflows/ansible-lint-sap_storage_setup.yml/badge.svg)
 
 ## Description
 <!-- BEGIN Description -->
@@ -81,7 +80,7 @@ Example playbook to configure SAP HANA OneHost node on AWS that includes:
   tasks:
     - name: Execute Ansible Role sap_storage_setup
       ansible.builtin.include_role:
-        name: community.sap_install.sap_storage_setup
+        name: suse.sap_install.sap_storage_setup
       vars:
         sap_storage_setup_sid: "H01"
         sap_storage_setup_host_type: "hana_primary"
@@ -119,7 +118,7 @@ Example playbook to configure SAP HANA OneHost node on AWS that includes:
 
 <!-- BEGIN Further Information -->
 ## Further Information
-For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) playbooks.
+For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) playbooks.
 <!-- END Further Information -->
 
 ## License
