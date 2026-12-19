@@ -1,7 +1,6 @@
 <!-- BEGIN Title -->
 # sap_swpm Ansible Role
 <!-- END Title -->
-![Ansible Lint for sap_swpm](https://github.com/sap-linuxlab/community.sap_install/actions/workflows/ansible-lint-sap_swpm.yml/badge.svg)
 
 ## Description
 <!-- BEGIN Description -->
@@ -15,7 +14,7 @@ The Ansible role `sap_swpm` installs various SAP Systems installable by SAP Soft
 <!-- BEGIN Prerequisites -->
 Managed nodes:
 
-- Directory with SAP Installation media is present and `sap_swpm_software_path` updated. Download can be completed using [community.sap_launchpad](https://github.com/sap-linuxlab/community.sap_launchpad).
+- Directory with SAP Installation media is present and `sap_swpm_software_path` updated. Download can be completed using [community.sap_launchpad](https://github.com/SUSE/community.sap_launchpad).
 - Ensure that servers are configured for SAP Systems. See [Recommended](#recommended) section.
 - Ensure that volumes and filesystems are configured correctly. See [Recommended](#recommended) section.
 
@@ -36,7 +35,7 @@ Place the following files in a directory specified by variable `sap_swpm_softwar
       - SAP Kernel DB Independent - `SAPEXE_*SAR`
       - SAP HANA Client           - `IMDB_CLIENT*SAR`
 
-Alternatively, you can place all the files mentioned above into a single directory and use the role [sap_install_media_detect](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_install_media_detect) to identify the required files<br>
+Alternatively, you can place all the files mentioned above into a single directory and use the role [sap_install_media_detect](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_install_media_detect) to identify the required files<br>
 and set the role variables automatically so that the role `sap_swpm` has access to all the files needed for a successful installation of SAP System.
 <!-- END Prerequisites -->
 
@@ -92,12 +91,12 @@ Outcome of detection is based on these checks and what they indicate:
 ### Recommended
 It is recommended to execute this role together with other roles in this collection, in the following order:
 
-1. [sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_general_preconfigure)
-2. [sap_netweaver_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_netweaver_preconfigure)
-3. [sap_install_media_detect](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_install_media_detect)
+1. [sap_general_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_general_preconfigure)
+2. [sap_netweaver_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_netweaver_preconfigure)
+3. [sap_install_media_detect](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_install_media_detect)
 4. *`sap_swpm`*
 
-**NOTE:** For most scenarios, a database like SAP HANA must be available. Use the role [sap_hana_install](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hana_install) for installing the SAP HANA database.
+**NOTE:** For most scenarios, a database like SAP HANA must be available. Use the role [sap_hana_install](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hana_install) for installing the SAP HANA database.
 <!-- END Execution Recommended -->
 
 ### Execution Flow
@@ -145,8 +144,8 @@ It is recommended to execute this role together with other roles in this collect
 <!-- BEGIN Execution Example -->
 
 #### Installation of SAP ABAP ASCS instance in distributed system
-- The [sap_install_media_detect](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_install_media_detect) role is used to prepare installation media and to set required variables for `sap_swpm` role.
-- Example is based on `sap_s4hana_distributed_ha` scenario from [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap).
+- The [sap_install_media_detect](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_install_media_detect) role is used to prepare installation media and to set required variables for `sap_swpm` role.
+- Example is based on `sap_s4hana_distributed_ha` scenario from [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap).
 
 ```yaml
 ---
@@ -159,7 +158,7 @@ It is recommended to execute this role together with other roles in this collect
 
     - name: Execute Ansible Role sap_install_media_detect
       ansible.builtin.include_role:
-        name: community.sap_install.sap_install_media_detect
+        name: suse.sap_install.sap_install_media_detect
       vars:
         sap_install_media_detect_swpm: true
         sap_install_media_detect_hostagent: true
@@ -170,7 +169,7 @@ It is recommended to execute this role together with other roles in this collect
 
     - name: Execute Ansible Role sap_swpm
       ansible.builtin.include_role:
-        name: community.sap_install.sap_swpm
+        name: suse.sap_install.sap_swpm
       vars:
         sap_swpm_sid: AE1
         sap_swpm_virtual_hostname: ae1ascs

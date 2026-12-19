@@ -34,7 +34,7 @@
 
     - name: Execute Ansible Role sap_swpm
       ansible.builtin.include_role:
-        name: community.sap_install.sap_swpm
+        name: suse.sap_install.sap_swpm
       vars:
         # The key of the product in 'sap_swpm_templates_install_dictionary' to be used.
         sap_swpm_templates_product_input: s4hana_onehost_install

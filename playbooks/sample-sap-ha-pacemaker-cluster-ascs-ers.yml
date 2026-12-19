@@ -30,7 +30,7 @@
 
     - name: Execute Ansible Role sap_ha_pacemaker_cluster
       ansible.builtin.include_role:
-        name: community.sap_install.sap_ha_pacemaker_cluster
+        name: suse.sap_install.sap_ha_pacemaker_cluster
       vars:
         sap_ha_pacemaker_cluster_cluster_name: ascs-ers-cluster
         sap_ha_pacemaker_cluster_hacluster_user_password: 'NewPass$321'  # Do not use, this is example only!

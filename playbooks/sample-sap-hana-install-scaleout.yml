@@ -22,7 +22,7 @@
 
     - name: Execute Ansible Role sap_hana_install
       ansible.builtin.include_role:
-        name: community.sap_install.sap_hana_install
+        name: suse.sap_install.sap_hana_install
       vars:
         sap_hana_install_sid: 'H01'
         sap_hana_install_instance_nr: '90'

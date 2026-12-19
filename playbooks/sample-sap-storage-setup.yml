@@ -26,7 +26,7 @@
 
     - name: Execute Ansible Role sap_storage_setup with Multipath
       ansible.builtin.include_role:
-        name: community.sap_install.sap_storage_setup
+        name: suse.sap_install.sap_storage_setup
       vars:
         # Enable multipath and use the detected multipath devices instead of plain disks.
         sap_storage_setup_multipath_enable_and_detect: true
@@ -45,7 +45,7 @@
 
     - name: Execute Ansible Role sap_storage_setup without Multipath
       ansible.builtin.include_role:
-        name: community.sap_install.sap_storage_setup
+        name: suse.sap_install.sap_storage_setup
       vars:
         sap_storage_setup_multipath_enable_and_detect: false
         sap_storage_setup_definition:

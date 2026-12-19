@@ -3,7 +3,7 @@
 from __future__ import (absolute_import, division, print_function)
 __metaclass__ = type
 
-from ansible_collections.community.sap_install.plugins.plugin_utils.sap_os_vars_files import (
+from ansible_collections.suse.sap_install.plugins.plugin_utils.sap_os_vars_files import (
     get_sap_os_vars_files,
 )
 

@@ -31,12 +31,12 @@
       FAIL: The variable 'sap_swpm_virtual_hostname' is defined as: '{{ __sap_swpm_fact_vars['sap_swpm_virtual_hostname'] }}',
       which fails the following validation criteria:
       {% for condition in (__sap_swpm_fact_vars['sap_swpm_virtual_hostname']
-          | community.sap_install.validate_sap_abap_platform_hostname).failed_conditions %}
+          | suse.sap_install.validate_sap_abap_platform_hostname).failed_conditions %}
       - {{ condition }}
       {% endfor %}
   when:
     - __sap_swpm_fact_vars['sap_swpm_virtual_hostname'] is defined
-    - __sap_swpm_fact_vars['sap_swpm_virtual_hostname'] is not community.sap_install.valid_sap_abap_platform_hostname
+    - __sap_swpm_fact_vars['sap_swpm_virtual_hostname'] is not suse.sap_install.valid_sap_abap_platform_hostname
 
 # SUM is controlled after the installation, so its password is validated before the installation starts.
 # The password is not validated by sections here, because SUM can be started without the sections that define it.
@@ -70,11 +70,11 @@
     msg: |
       FAIL: The variable 'sap_swpm_sid' is defined as: '{{ __sap_swpm_fact_vars['sap_swpm_sid'] }}',
       which fails the following validation criteria:
-      {% for condition in (__sap_swpm_fact_vars['sap_swpm_sid'] | community.sap_install.validate_sap_sid).failed_conditions %}
+      {% for condition in (__sap_swpm_fact_vars['sap_swpm_sid'] | suse.sap_install.validate_sap_sid).failed_conditions %}
       - {{ condition }}
       {% endfor %}
   when:
-    - __sap_swpm_fact_vars['sap_swpm_sid'] is not community.sap_install.valid_sap_sid
+    - __sap_swpm_fact_vars['sap_swpm_sid'] is not suse.sap_install.valid_sap_sid
 
 # Check is performed to ensure that the SID is not reserved according to SAP NOTE 1979280.
 # Skipped if 'sap_swpm_skip_reserved_sid_validation' is set to true, or if the SID is not reserved.
@@ -83,7 +83,7 @@
     msg: |
       FAIL: The variable 'sap_swpm_sid' is defined as: '{{ __sap_swpm_fact_vars['sap_swpm_sid'] }}',
       which fails the following validation criteria:
-      {% for condition in (__sap_swpm_fact_vars['sap_swpm_sid'] | community.sap_install.validate_sap_sid('swpm')).failed_conditions %}
+      {% for condition in (__sap_swpm_fact_vars['sap_swpm_sid'] | suse.sap_install.validate_sap_sid('swpm')).failed_conditions %}
       - {{ condition }}
       {% endfor %}
 
@@ -92,7 +92,7 @@
       if you wish to proceed with a reserved SID regardless of the recommendation.
   when:
     - not sap_swpm_skip_reserved_sid_validation | d(false)
-    - __sap_swpm_fact_vars['sap_swpm_sid'] is not community.sap_install.valid_sap_sid('swpm')
+    - __sap_swpm_fact_vars['sap_swpm_sid'] is not suse.sap_install.valid_sap_sid('swpm')
 
 - name: SAP SWPM - Validation - Warn if the variable 'sap_swpm_sid' is reserved according to SAP NOTE 1979280
   ansible.builtin.debug:
@@ -102,7 +102,7 @@
       The variable 'sap_swpm_skip_reserved_sid_validation' is set to true and the role will continue despite the reserved SID.
   when:
     - sap_swpm_skip_reserved_sid_validation | d(false)
-    - __sap_swpm_fact_vars['sap_swpm_sid'] is not community.sap_install.valid_sap_sid('swpm')
+    - __sap_swpm_fact_vars['sap_swpm_sid'] is not suse.sap_install.valid_sap_sid('swpm')
 
 
 - name: SAP SWPM - Validation - Display contents of required variables

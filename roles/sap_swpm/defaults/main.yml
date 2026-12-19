@@ -540,7 +540,7 @@ sap_swpm_generic: false
 sap_swpm_display_unattended_output: false
 
 # The name of the Ansible Collection to use when calling sap_install roles (String).
-sap_swpm_sap_install_collection: 'community.sap_install'
+sap_swpm_sap_install_collection: 'suse.sap_install'
 
 ## Safety Overrides (Use With Caution)
 # Override that forces execution of installation tasks if existing SAP instance is detected (Boolean).

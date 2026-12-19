@@ -1,18 +1,17 @@
 <!-- BEGIN Title -->
 # sap_general_preconfigure Ansible Role
 <!-- END Title -->
-![Ansible Lint for sap_general_preconfigure](https://github.com/sap-linuxlab/community.sap_install/actions/workflows/ansible-lint-sap_general_preconfigure.yml/badge.svg)
 
 ## Description
 <!-- BEGIN Description -->
 The Ansible role `sap_general_preconfigure` installs required packages and performs basic OS configuration steps according to applicable SAP notes for installing and running SAP HANA or SAP ABAP Application Platform (formerly known as SAP NetWeaver).
 
-Specific installation and configuration steps then have to be performed with the roles [sap_hana_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_hana_preconfigure) and [sap_netweaver_preconfigure](https://github.com/sap-linuxlab/community.sap_install/tree/main/roles/sap_netweaver_preconfigure).
+Specific installation and configuration steps then have to be performed with the roles [sap_hana_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_hana_preconfigure) and [sap_netweaver_preconfigure](https://github.com/SUSE/community.sap_install/tree/main/roles/sap_netweaver_preconfigure).
 <!-- END Description -->
 
 <!-- BEGIN Dependencies -->
 ## Dependencies
-- `fedora.linux_system_roles`
+- `suse.linux_system_roles`
     - Roles:
         - `selinux`
 - `community.sap_install` (This collection)
@@ -58,7 +57,7 @@ Install required collections by `ansible-galaxy collection install -vv -r meta/c
   tasks:
     - name: Execute Ansible Role sap_general_preconfigure
       ansible.builtin.include_role:
-        name: community.sap_install.sap_general_preconfigure
+        name: suse.sap_install.sap_general_preconfigure
 ```
 Further referenced as `example.yml`
 <!-- END Execution Example -->
@@ -115,7 +114,7 @@ ansible-playbook sap-general-preconfigure.yml --tags=sap_general_preconfigure_co
 
 <!-- BEGIN Further Information -->
 ## Further Information
-For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/sap-linuxlab/ansible.playbooks_for_sap) playbooks.
+For more examples on how to use this role in different installation scenarios, refer to the [ansible.playbooks_for_sap](https://github.com/SUSE/ansible.playbooks_for_sap) playbooks.
 <!-- END Further Information -->
 
 ## License
@@ -184,12 +183,12 @@ This is useful if the role is used for reporting a system's SAP notes compliance
 
 ### sap_general_preconfigure_system_roles_collection
 - _Type:_ `str`
-- _Default:_ `'fedora.linux_system_roles'`
+- _Default:_ `'suse.linux_system_roles'`
 
 Set which Ansible Collection to use for the Linux System Roles.<br>
 Available values:
 - `fedora.linux_system_roles` - for community/upstream.<br>
-- `redhat.rhel_system_roles` - for the RHEL System Roles for SAP, or for Red Hat Automation Hub.<br>
+- `suse.linux_system_roles`<br>
 
 ### sap_general_preconfigure_enable_repos
 - _Type:_ `bool`

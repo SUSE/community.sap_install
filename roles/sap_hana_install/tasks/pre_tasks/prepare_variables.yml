@@ -25,14 +25,14 @@
   ansible.builtin.assert:
     that:
       - sap_hana_install_sid is defined
-      - sap_hana_install_sid is community.sap_install.valid_sap_sid('hdblcm')
+      - sap_hana_install_sid is suse.sap_install.valid_sap_sid('hdblcm')
     fail_msg: |
       {% if sap_hana_install_sid is not defined %}
       FAIL: The variable 'sap_hana_install_sid' is not defined.
       {% else %}
       FAIL: The variable 'sap_hana_install_sid' is not a valid SAP SID.
       {% for condition in (sap_hana_install_sid
-                            | community.sap_install.validate_sap_sid('hdblcm')).failed_conditions %}
+                            | suse.sap_install.validate_sap_sid('hdblcm')).failed_conditions %}
       - {{ condition }}
       {% endfor %}
       {% endif %}
@@ -42,14 +42,14 @@
   ansible.builtin.assert:
     that:
       - sap_hana_install_number is defined
-      - sap_hana_install_number is community.sap_install.valid_sap_instance_nr('hdblcm')
+      - sap_hana_install_number is suse.sap_install.valid_sap_instance_nr('hdblcm')
     fail_msg: |
       {% if sap_hana_install_number is not defined %}
       FAIL: The variable 'sap_hana_install_number' is not defined.
       {% else %}
       FAIL: The variable 'sap_hana_install_number' is not a valid SAP HANA Instance Number.
       {% for condition in (sap_hana_install_number
-                            | community.sap_install.validate_sap_instance_nr('hdblcm')).failed_conditions %}
+                            | suse.sap_install.validate_sap_instance_nr('hdblcm')).failed_conditions %}
       - {{ condition }}
       {% endfor %}
       {% endif %}

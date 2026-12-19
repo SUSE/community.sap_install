@@ -26,6 +26,6 @@
 
     - name: Execute Ansible Role sap_swpm
       ansible.builtin.include_role:
-        name: community.sap_install.sap_swpm
+        name: suse.sap_install.sap_swpm
       vars:
         sap_swpm_inifile_directory: /software/sap_swpm/inifiles
